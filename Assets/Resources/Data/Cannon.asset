@@ -15,6 +15,10 @@ MonoBehaviour:
   towerType: 1
   levels:
   - level: 0
+    minRange: 2
+    maxRange: 10
+    damage: 3
+    fireRate: 3
     weapons:
     - variant: 0
       weaponType: 1
@@ -25,11 +29,12 @@ MonoBehaviour:
       prefab: {fileID: 1473710097402076, guid: 6b7a23871cd2ee842841b3389e2208c4, type: 3}
     - variant: 0
       state: 1
-      prefab: {fileID: 1044276382066968, guid: 2b42263926e51724f8e90f03a0bda8c2, type: 3}
-    - variant: 0
-      state: 2
       prefab: {fileID: 5422203381495932239, guid: 8bbdfd39f68c3404b96d6b395d935385, type: 3}
   - level: 1
+    minRange: 0
+    maxRange: 0
+    damage: 0
+    fireRate: 0
     weapons:
     - variant: 0
       weaponType: 1
@@ -40,11 +45,12 @@ MonoBehaviour:
       prefab: {fileID: 1787649280074020, guid: 48a54091141567342bfd0621b9fd5e22, type: 3}
     - variant: 0
       state: 1
-      prefab: {fileID: 1477780265373250, guid: 7912fb68ca882eb4d9c1303a67f26bf3, type: 3}
-    - variant: 0
-      state: 2
       prefab: {fileID: 4844507971305386684, guid: 346989b7a9255b0408f9d428ff285a3e, type: 3}
   - level: 2
+    minRange: 0
+    maxRange: 0
+    damage: 0
+    fireRate: 0
     weapons:
     - variant: 0
       weaponType: 0
@@ -55,11 +61,12 @@ MonoBehaviour:
       prefab: {fileID: 1957591423995574, guid: 1aabbf925db5c8b4081a8dd324c82f81, type: 3}
     - variant: 0
       state: 1
-      prefab: {fileID: 1856853687651442, guid: 3c2764acf83f27a46b6e3ab24e1fed91, type: 3}
-    - variant: 0
-      state: 2
       prefab: {fileID: 5129008376485280399, guid: 5558b1dfea437f34296c380b15720841, type: 3}
   - level: 3
+    minRange: 0
+    maxRange: 0
+    damage: 0
+    fireRate: 0
     weapons:
     - variant: 1
       weaponType: 1
@@ -73,16 +80,10 @@ MonoBehaviour:
       prefab: {fileID: 1904474762845724, guid: 7e7489cf1d714f14fad1848459bda9f3, type: 3}
     - variant: 1
       state: 1
-      prefab: {fileID: 1024398189506260, guid: ed601eb795992ba4b96706a0a695de82, type: 3}
-    - variant: 1
-      state: 2
       prefab: {fileID: 2684548222663607495, guid: 8b53909ac385cc74faec112c2f1d23b0, type: 3}
     - variant: 2
       state: 0
       prefab: {fileID: 1931630641266924, guid: 8eb871b409d6cfc4b80db456dec4e39d, type: 3}
     - variant: 2
       state: 1
-      prefab: {fileID: 1177805794298990, guid: ce5bffd3adceffe48a4cbd893e97d062, type: 3}
-    - variant: 2
-      state: 2
       prefab: {fileID: 5646288221377940709, guid: ad1e73184bb3a7a42b8527e656c4b566, type: 3}

@@ -1,0 +1,93 @@
+using System;
+using UnityEngine;
+
+namespace UltimateTowerDefense
+{
+    public abstract class TowerBase : MonoBehaviour
+    {
+        #region Scripts References
+
+        [Header("Scripts")]
+        [SerializeField] protected TowerDataSO _towerData;
+
+        #endregion
+
+        #region Runtime References
+
+        [Header("Runtime References")]
+        [Space(5f)]
+        [SerializeField] protected TowerLevel _towerLevel;
+        [SerializeField] protected TowerVariant _towerVariant;
+
+        protected TowerBuildState _currentBuildState;
+
+        protected GameObject _weaponPrefab;
+        protected GameObject _spawnedPrefab;
+
+        protected float _minRange;
+        protected float _maxRange;
+        protected float _fireRate;
+
+        protected bool IsOperational => _currentBuildState == TowerBuildState.Finished;
+
+        #endregion
+
+        #region Unity Lifecycle
+
+        protected virtual void Start()
+        {
+            SetBuildState(TowerBuildState.Finished);
+        }
+
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = new Color(1f, 0f, 0f, 0.25f);
+            Gizmos.DrawWireSphere(transform.position, _minRange);
+
+            Gizmos.color = new Color(1f, 1f, 0f, 0.25f);
+            Gizmos.DrawWireSphere(transform.position, _maxRange);
+        }
+
+        protected virtual void SetBuildState(TowerBuildState buildState)
+        {
+            switch (buildState)
+            {
+                case TowerBuildState.Finished:
+                    _currentBuildState = TowerBuildState.Finished;
+                    SpawnTower(_currentBuildState);
+                    break;
+
+                case TowerBuildState.Destroyed:
+                    _currentBuildState = TowerBuildState.Destroyed;
+                    SpawnTower(_currentBuildState);
+                    break;
+            }
+        }
+
+        protected virtual void SpawnTower(TowerBuildState buildState)
+        {
+            var levelData = Array.Find(_towerData.levels, x => x.level == _towerLevel);
+
+            var prefabState = Array.Find(levelData.prefabs, x => x.variant == _towerVariant && x.state == buildState);
+
+            _minRange = levelData.minRange;
+            _maxRange = levelData.maxRange;
+            _fireRate = levelData.fireRate;
+
+            _weaponPrefab = Array.Find(levelData.weapons, x => x.variant == _towerVariant).weaponPrefab;
+
+            if (_spawnedPrefab is { })
+                Destroy(_spawnedPrefab);
+
+            _spawnedPrefab = Instantiate(prefabState.prefab, transform);
+            _spawnedPrefab.transform.localScale = new(0.25f, 0.25f, 0.25f);
+        }
+
+        protected virtual void Fire()
+        {
+
+        }
+
+        #endregion
+    }
+}
