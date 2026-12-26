@@ -27,6 +27,9 @@ namespace UltimateTowerDefense
         protected float _minRange;
         protected float _maxRange;
         protected float _fireRate;
+        protected float _volleyDelay;   
+
+        protected int _projectileCount;
 
         protected bool IsOperational => _currentBuildState == TowerBuildState.Finished;
 
@@ -69,12 +72,16 @@ namespace UltimateTowerDefense
             var levelData = Array.Find(_towerData.levels, x => x.level == _towerLevel);
 
             var prefabState = Array.Find(levelData.prefabs, x => x.variant == _towerVariant && x.state == buildState);
+            
+            var weaponData = Array.Find(levelData.weapons, x => x.variant == _towerVariant);
 
             _minRange = levelData.minRange;
             _maxRange = levelData.maxRange;
             _fireRate = levelData.fireRate;
 
-            _weaponPrefab = Array.Find(levelData.weapons, x => x.variant == _towerVariant).weaponPrefab;
+            _volleyDelay = weaponData.volleyDelay;
+            _projectileCount = weaponData.projectileCount;
+            _weaponPrefab = weaponData.weaponPrefab;
 
             if (_spawnedPrefab is { })
                 Destroy(_spawnedPrefab);

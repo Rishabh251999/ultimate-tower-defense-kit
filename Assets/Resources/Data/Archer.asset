@@ -15,6 +15,10 @@ MonoBehaviour:
   towerType: 0
   levels:
   - level: 0
+    minRange: 0
+    maxRange: 9
+    damage: 0
+    fireRate: 1.5
     weapons:
     - variant: 0
       weaponType: 0
@@ -27,6 +31,10 @@ MonoBehaviour:
       state: 1
       prefab: {fileID: 964732642833092394, guid: b14a11c46db4aa04eb47877d00ed918c, type: 3}
   - level: 1
+    minRange: 0
+    maxRange: 0
+    damage: 0
+    fireRate: 0
     weapons:
     - variant: 0
       weaponType: 0
@@ -39,6 +47,10 @@ MonoBehaviour:
       state: 1
       prefab: {fileID: 460814448774547037, guid: 5a9ec55e98105d54ead8ab203e1bed6c, type: 3}
   - level: 2
+    minRange: 0
+    maxRange: 0
+    damage: 0
+    fireRate: 0
     weapons:
     - variant: 0
       weaponType: 0
@@ -51,6 +63,10 @@ MonoBehaviour:
       state: 1
       prefab: {fileID: 4219988561213346551, guid: cd5fc8fe48f4c084487cdb7a959adb91, type: 3}
   - level: 3
+    minRange: 0
+    maxRange: 0
+    damage: 0
+    fireRate: 0
     weapons:
     - variant: 0
       weaponType: 0

@@ -15,13 +15,15 @@ MonoBehaviour:
   towerType: 1
   levels:
   - level: 0
+    damage: 3
     minRange: 2
     maxRange: 10
-    damage: 3
     fireRate: 3
     weapons:
-    - variant: 0
-      weaponType: 1
+    - volleyDelay: 0
+      projectileCount: 1
+      variant: 0
+      weaponType: 2
       weaponPrefab: {fileID: 1263437943489172, guid: 9e26aec6688c4604db5b8271d50b40ae, type: 3}
     prefabs:
     - variant: 0
@@ -31,13 +33,15 @@ MonoBehaviour:
       state: 1
       prefab: {fileID: 5422203381495932239, guid: 8bbdfd39f68c3404b96d6b395d935385, type: 3}
   - level: 1
-    minRange: 0
-    maxRange: 0
-    damage: 0
-    fireRate: 0
+    damage: 3
+    minRange: 2
+    maxRange: 10
+    fireRate: 3
     weapons:
-    - variant: 0
-      weaponType: 1
+    - volleyDelay: 0
+      projectileCount: 1
+      variant: 0
+      weaponType: 2
       weaponPrefab: {fileID: 1298584887169390, guid: 5e1ad3b6854063e4abe3e8c1b81d727a, type: 3}
     prefabs:
     - variant: 0
@@ -47,13 +51,15 @@ MonoBehaviour:
       state: 1
       prefab: {fileID: 4844507971305386684, guid: 346989b7a9255b0408f9d428ff285a3e, type: 3}
   - level: 2
-    minRange: 0
-    maxRange: 0
-    damage: 0
-    fireRate: 0
+    damage: 3
+    minRange: 2
+    maxRange: 10
+    fireRate: 3
     weapons:
-    - variant: 0
-      weaponType: 0
+    - volleyDelay: 0
+      projectileCount: 1
+      variant: 0
+      weaponType: 1
       weaponPrefab: {fileID: 1481178132486170, guid: 22e39feebf6cda84eb92e71beba20bf1, type: 3}
     prefabs:
     - variant: 0
@@ -63,15 +69,19 @@ MonoBehaviour:
       state: 1
       prefab: {fileID: 5129008376485280399, guid: 5558b1dfea437f34296c380b15720841, type: 3}
   - level: 3
-    minRange: 0
-    maxRange: 0
-    damage: 0
-    fireRate: 0
+    damage: 3
+    minRange: 2
+    maxRange: 10
+    fireRate: 3
     weapons:
-    - variant: 1
+    - volleyDelay: 0
+      projectileCount: 1
+      variant: 1
       weaponType: 1
       weaponPrefab: {fileID: 1693163921747502, guid: 99725514380ecd743849801c1059b591, type: 3}
-    - variant: 2
+    - volleyDelay: 0
+      projectileCount: 3
+      variant: 2
       weaponType: 1
       weaponPrefab: {fileID: 1593594458498784, guid: bd3d2c681bb7831439c74d8a80ed6978, type: 3}
     prefabs:

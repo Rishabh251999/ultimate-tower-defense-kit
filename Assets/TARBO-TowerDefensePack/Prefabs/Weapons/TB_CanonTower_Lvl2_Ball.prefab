@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4518610269964370}
   - component: {fileID: 33566295691840628}
   - component: {fileID: 23676812489259998}
+  - component: {fileID: -4761575848591529834}
   m_Layer: 0
   m_Name: TB_CanonTower_Lvl2_Ball
   m_TagString: Untagged
@@ -90,3 +91,17 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &-4761575848591529834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298584887169390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cf519801f10afc42a2d28a2274ee217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UltimateTowerDefense.Cannonball
+  _flightTime: 1
+  _arcHeight: 4

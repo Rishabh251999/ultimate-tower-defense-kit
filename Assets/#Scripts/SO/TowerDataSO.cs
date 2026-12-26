@@ -8,6 +8,7 @@ namespace UltimateTowerDefense
     public enum WeaponType
     {
         Arrow,
+        Rocket,
         Cannonball,
     }
 
@@ -56,6 +57,10 @@ namespace UltimateTowerDefense
     [Serializable]
     public struct TowerWeaponData
     {
+        public float volleyDelay;
+
+        public int projectileCount;
+
         public TowerVariant variant;
 
         public WeaponType weaponType;
@@ -72,9 +77,9 @@ namespace UltimateTowerDefense
     {
         public TowerLevel level;
 
+        public float damage;
         public float minRange;
         public float maxRange;
-        public float damage;
         public float fireRate;
 
         public TowerWeaponData[] weapons;

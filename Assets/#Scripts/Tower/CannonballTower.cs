@@ -7,8 +7,6 @@ namespace UltimateTowerDefense
     {
         #region Constants/Readonly 
 
-        private const float _weaponSpawnYOffset = 0.55f;
-
         private readonly string _enemyTag = "Enemy";
 
         private readonly Collider[] _targetBuffer = new Collider[20];
@@ -19,12 +17,13 @@ namespace UltimateTowerDefense
 
         [Header("Runtime References")]
         [SerializeField] private Transform _muzzle;
+        [SerializeField] private Transform[] _spawnPoints;
 
-        [Header("Recoil Settings")]
         [Space(2.5f)]
-        [SerializeField] private float _recoilDistance = 0.2f;
-        [SerializeField] private float _recoilDuration = 0.08f;
-        [SerializeField] private float _returnDuration = 0.15f;
+        [SerializeField] private float _recoilDuration = 0.01f;
+        [SerializeField] private float _recoilDistance = 1.8f;
+        [SerializeField] private float _weaponSpawnYOffset = 1.0f;
+        [SerializeField] private float _targetSpreadRadius = 0.3f;
 
         #endregion
 
@@ -74,7 +73,7 @@ namespace UltimateTowerDefense
 
                 var distance = (targetCollider.transform.position - transform.position).sqrMagnitude;
 
-                if (distance < minRangeSqr)   // too close — skip
+                if (distance < minRangeSqr)
                     continue;
 
                 if (distance >= closestDistance)
@@ -87,13 +86,23 @@ namespace UltimateTowerDefense
             return closestTarget;
         }
 
-
         protected override void SpawnTower(TowerBuildState buildState)
         {
             base.SpawnTower(buildState);
 
             _muzzle = _spawnedPrefab.transform.GetChild(0);
             _initialPosition = _muzzle.localPosition;
+
+            if (_muzzle.childCount > 0)
+            {
+                _spawnPoints = new Transform[_muzzle.childCount];
+                for (var i = 0; i < _muzzle.childCount; i++)
+                    _spawnPoints[i] = _muzzle.GetChild(i);
+            }
+            else
+            {
+                _spawnPoints = new[] { _muzzle };
+            }
         }
 
         protected override void Fire()
@@ -105,15 +114,29 @@ namespace UltimateTowerDefense
 
         private void SpawnWeaponAndFire()
         {
-            var spawnPosition = _muzzle.position + new Vector3(0f, _weaponSpawnYOffset, 0f);
+            var target = _target;
 
-            var cannonball = Instantiate(_weaponPrefab, spawnPosition, Quaternion.identity, _muzzle.parent);
-            cannonball.AddComponent<Cannonball>().Launch(_target);
+            PlayRecoil(() =>
+            {
+                for (var i = 0; i < _spawnPoints.Length; i++)
+                {
+                    var point = _spawnPoints[i];
+                    var spawnPosition = point.position + new Vector3(0f, _weaponSpawnYOffset, 0f);
 
-            PlayRecoil();
+                    var weapon = Instantiate(_weaponPrefab, spawnPosition,
+                        Quaternion.identity, _muzzle.parent);
+
+                    if (weapon is { } w && w.TryGetComponent<IProjectile>(out var projectile))
+                    {
+                        var angle = (360f / _spawnPoints.Length) * i;
+                        var offset = Quaternion.Euler(0f, angle, 0f) * Vector3.forward * _targetSpreadRadius;
+                        projectile.Launch(target, offset);
+                    }
+                }
+            });
         }
 
-        private void PlayRecoil()
+        private void PlayRecoil(TweenCallback onDown)
         {
             _recoilTween?.Kill();
 
@@ -121,8 +144,10 @@ namespace UltimateTowerDefense
 
             var recoilY = _initialPosition.y - _recoilDistance;
 
-            _recoilTween = DOTween.Sequence().Append(_muzzle.DOLocalMoveY(recoilY, _recoilDuration).SetEase(Ease.InQuad))
-                .Append(_muzzle.DOLocalMove(_initialPosition,_returnDuration).SetEase(Ease.OutCubic));
+            _recoilTween = DOTween.Sequence()
+                .Append(_muzzle.DOLocalMoveY(recoilY, _recoilDuration).SetEase(Ease.InQuad))
+                .AppendCallback(onDown)
+                .Append(_muzzle.DOLocalMove(_initialPosition, _fireRate - 0.125f).SetEase(Ease.OutCubic));
         }
 
         #endregion
