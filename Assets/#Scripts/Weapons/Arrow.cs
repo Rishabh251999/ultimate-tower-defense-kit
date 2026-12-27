@@ -3,15 +3,23 @@ using UnityEngine;
 
 namespace UltimateTowerDefense
 {
-    public class Arrow : MonoBehaviour, IProjectile
+    public class Arrow : MonoBehaviour
     {
-        [SerializeField] private float _speed = 1f;
+        #region Constants/Readonly 
+
+        private readonly float _speed = 20f;
+
+        #endregion
+
+        #region Runtime State
 
         private Tween _tween;
 
-        public void Launch(Transform target, Vector3 targetOffset = default)
+        #endregion
+
+        public void Launch(Transform target)
         {
-            var end = target.position + targetOffset;
+            var end = target.position;
             var direction = end - transform.position;
 
             transform.rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(-90f, 0f, 0f);
@@ -19,11 +27,8 @@ namespace UltimateTowerDefense
             var distance = direction.magnitude;
             var duration = distance / Mathf.Max(0.01f, _speed);
 
-            _tween = transform.DOMove(end, duration)
-                .SetEase(Ease.Linear)
-                .OnComplete(() =>
+            _tween = transform.DOMove(end, duration).SetEase(Ease.Linear).OnComplete(() =>
                 {
-                    // damage here
                     Destroy(gameObject);
                 });
         }

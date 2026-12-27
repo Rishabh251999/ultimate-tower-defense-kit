@@ -5,86 +5,29 @@ namespace UltimateTowerDefense
 {
     public class CannonballTower : TowerBase
     {
-        #region Constants/Readonly 
+        #region Constants/Readonly
 
-        private readonly string _enemyTag = "Enemy";
-
-        private readonly Collider[] _targetBuffer = new Collider[20];
-
-        #endregion
-
-        #region Runtime References
-
-        [Header("Runtime References")]
-        [SerializeField] private Transform _muzzle;
-        [SerializeField] private Transform[] _spawnPoints;
-
-        [Space(2.5f)]
-        [SerializeField] private float _recoilDuration = 0.01f;
-        [SerializeField] private float _recoilDistance = 1.8f;
-        [SerializeField] private float _weaponSpawnYOffset = 1.0f;
-        [SerializeField] private float _targetSpreadRadius = 0.3f;
+        private const float _recoilDuration = 0.01f;
+        private const float _recoilDistance = 1.8f;
+        private const float _targetSpreadRadius = 0.3f;
 
         #endregion
 
         #region Runtime State
 
+        private Transform _muzzle;
+
+        private Transform[] _spawnPoints;
+
         private Vector3 _initialPosition;
 
-        private Transform _target;
-
         private Tween _recoilTween;
-
-        private float _cooldownTimer;
 
         #endregion
 
         #region Unity Lifecycle
 
-        private void Update()
-        {
-            if (!IsOperational) return;
 
-            _cooldownTimer -= Time.deltaTime;
-            if (_cooldownTimer > 0f) return;
-
-            _target = FindTarget();
-            if (_target is not { }) return;
-
-            Fire();
-            _cooldownTimer = _fireRate;
-        }
-
-        private Transform FindTarget()
-        {
-            var hitCount = Physics.OverlapSphereNonAlloc(transform.position, _maxRange, _targetBuffer);
-
-            Transform closestTarget = null;
-            var closestDistance = float.MaxValue;
-
-            var minRangeSqr = _minRange * _minRange;
-
-            for (var i = 0; i < hitCount; i++)
-            {
-                var targetCollider = _targetBuffer[i];
-
-                if (!targetCollider.CompareTag(_enemyTag))
-                    continue;
-
-                var distance = (targetCollider.transform.position - transform.position).sqrMagnitude;
-
-                if (distance < minRangeSqr)
-                    continue;
-
-                if (distance >= closestDistance)
-                    continue;
-
-                closestDistance = distance;
-                closestTarget = targetCollider.transform;
-            }
-
-            return closestTarget;
-        }
 
         protected override void SpawnTower(TowerBuildState buildState)
         {

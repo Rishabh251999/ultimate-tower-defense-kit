@@ -58,6 +58,7 @@ namespace UltimateTowerDefense
     public struct TowerWeaponData
     {
         public float volleyDelay;
+        public float WeaponSpawnYOffset;
 
         public int projectileCount;
 

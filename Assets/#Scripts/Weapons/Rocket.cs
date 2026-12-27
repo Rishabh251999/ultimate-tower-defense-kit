@@ -5,18 +5,33 @@ namespace UltimateTowerDefense
 {
     public class Rocket : MonoBehaviour, IProjectile
     {
-        [SerializeField] private float _flightTime = 1f;
-        [SerializeField] private float _arcHeight = 4f;
-        [SerializeField] private float _turnSpeed = 360f;
-        [SerializeField] private float _hitDistance = 0.3f;
-        [SerializeField] private float _referenceDistance = 10f; 
+        #region Constants/Readonly 
+
+        private const float _arcHeight = 4f;
+        private const float _turnSpeed = 900f;
+        private const float _flightTime = 1f;
+        private const float _hitDistance = 0.3f;
+        private const float ParabolaPeakFactor = 4f;
+        private const float _referenceDistance = 10f;
+
+        #endregion
+
+        #region Runtime State
+
         private float _scaledArcHeight;
 
         private Transform _target;
+
         private Vector3 _targetOffset;
         private Vector3 _start;
+
         private float _t;
+
         private Tween _tween;
+
+        #endregion
+
+        #region Unity Lifecycle
 
         public void Launch(Transform target, Vector3 targetOffset = default)
         {
@@ -47,10 +62,10 @@ namespace UltimateTowerDefense
 
             var end = _target.position + _targetOffset;
             var position = Vector3.Lerp(_start, end, _t);
-            position.y += 4f * _scaledArcHeight * _t * (1f - _t);
+            position.y += ParabolaPeakFactor * _scaledArcHeight * _t * (1f - _t);
             transform.position = position;
 
-            var direction = (end - _start) + Vector3.up * (4f * _scaledArcHeight * (1f - 2f * _t));
+            var direction = (end - _start) + Vector3.up * (ParabolaPeakFactor * _scaledArcHeight * (1f - 2f * _t));
 
             if (direction.sqrMagnitude > 0.0001f)
             {
@@ -68,5 +83,7 @@ namespace UltimateTowerDefense
         }
 
         private void OnDestroy() => _tween?.Kill();
+
+        #endregion
     }
 }

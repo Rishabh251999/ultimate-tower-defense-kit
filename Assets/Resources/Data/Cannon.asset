@@ -21,6 +21,7 @@ MonoBehaviour:
     fireRate: 3
     weapons:
     - volleyDelay: 0
+      WeaponSpawnYOffset: 1
       projectileCount: 1
       variant: 0
       weaponType: 2
@@ -39,6 +40,7 @@ MonoBehaviour:
     fireRate: 3
     weapons:
     - volleyDelay: 0
+      WeaponSpawnYOffset: 1
       projectileCount: 1
       variant: 0
       weaponType: 2
@@ -57,6 +59,7 @@ MonoBehaviour:
     fireRate: 3
     weapons:
     - volleyDelay: 0
+      WeaponSpawnYOffset: 1
       projectileCount: 1
       variant: 0
       weaponType: 1
@@ -75,11 +78,13 @@ MonoBehaviour:
     fireRate: 3
     weapons:
     - volleyDelay: 0
+      WeaponSpawnYOffset: 1
       projectileCount: 1
       variant: 1
       weaponType: 1
       weaponPrefab: {fileID: 1693163921747502, guid: 99725514380ecd743849801c1059b591, type: 3}
     - volleyDelay: 0
+      WeaponSpawnYOffset: 1
       projectileCount: 3
       variant: 2
       weaponType: 1

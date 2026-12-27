@@ -5,14 +5,27 @@ namespace UltimateTowerDefense
 {
     public class Cannonball : MonoBehaviour, IProjectile
     {
-        [SerializeField] private float _flightTime = 1f;
-        [SerializeField] private float _arcHeight = 4f;
-        [SerializeField] private float _referenceDistance = 10f;
+        #region Constants/Readonly 
+
+        private const float _arcHeight = 4f;
+        private const float _flightTime = 1f;
+        private const float ParabolaPeakFactor = 4f;
+        private const float _referenceDistance = 10f;
+
+        #endregion
+
+        #region Runtime State
 
         private Vector3 _start;
         private Vector3 _end;
+
         private float _t;
+
         private Tween _tween;
+
+        #endregion
+
+        #region Unity Lifecycle
 
         public void Launch(Transform target, Vector3 targetOffset = default)
         {
@@ -26,8 +39,7 @@ namespace UltimateTowerDefense
             var scaledArcHeight = _arcHeight * (distance / _referenceDistance);
 
             _tween = DOTween.To(() => _t, x => _t = x, 1f, _flightTime)
-                .SetEase(Ease.Linear)
-                .OnUpdate(() => UpdatePosition(scaledArcHeight))
+                .SetEase(Ease.Linear).OnUpdate(() => UpdatePosition(scaledArcHeight))
                 .OnComplete(() =>
                 {
                     // damage here
@@ -38,10 +50,12 @@ namespace UltimateTowerDefense
         private void UpdatePosition(float arcHeight)
         {
             var position = Vector3.Lerp(_start, _end, _t);
-            position.y += 4f * arcHeight * _t * (1f - _t);
+            position.y += ParabolaPeakFactor * arcHeight * _t * (1f - _t);
             transform.position = position;
         }
 
         private void OnDestroy() => _tween?.Kill();
+
+        #endregion
     }
 }

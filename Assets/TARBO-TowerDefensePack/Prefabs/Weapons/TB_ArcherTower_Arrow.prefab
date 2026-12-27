@@ -103,4 +103,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4544981aa43a92a4b91161fb75526cbc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UltimateTowerDefense.Arrow
-  _speed: 10
+  _speed: 20

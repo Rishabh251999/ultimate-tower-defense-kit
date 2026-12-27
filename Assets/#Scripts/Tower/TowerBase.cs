@@ -5,6 +5,14 @@ namespace UltimateTowerDefense
 {
     public abstract class TowerBase : MonoBehaviour
     {
+        #region Constants/Readonly
+
+        protected const string _enemyTag = "Enemy";
+
+        protected readonly Collider[] _targetBuffer = new Collider[20];
+
+        #endregion
+
         #region Scripts References
 
         [Header("Scripts")]
@@ -24,10 +32,14 @@ namespace UltimateTowerDefense
         protected GameObject _weaponPrefab;
         protected GameObject _spawnedPrefab;
 
+        protected Transform _target;
+
         protected float _minRange;
         protected float _maxRange;
         protected float _fireRate;
         protected float _volleyDelay;   
+        protected float _cooldownTimer;
+        protected float _weaponSpawnYOffset;
 
         protected int _projectileCount;
 
@@ -42,6 +54,20 @@ namespace UltimateTowerDefense
             SetBuildState(TowerBuildState.Finished);
         }
 
+        private void Update()
+        {
+            if (!IsOperational) return;
+
+            _cooldownTimer -= Time.deltaTime;
+            if (_cooldownTimer > 0f) return;
+
+            _target = FindTarget();
+            if (_target is not { }) return;
+
+            Fire();
+            _cooldownTimer = _fireRate;
+        }
+
         private void OnDrawGizmos()
         {
             Gizmos.color = new Color(1f, 0f, 0f, 0.25f);
@@ -49,6 +75,37 @@ namespace UltimateTowerDefense
 
             Gizmos.color = new Color(1f, 1f, 0f, 0.25f);
             Gizmos.DrawWireSphere(transform.position, _maxRange);
+        }
+
+        protected Transform FindTarget()
+        {
+            var hitCount = Physics.OverlapSphereNonAlloc(transform.position, _maxRange, _targetBuffer);
+
+            Transform closestTarget = null;
+            var closestDistance = float.MaxValue;
+
+            var minRangeSqr = _minRange * _minRange;
+
+            for (var i = 0; i < hitCount; i++)
+            {
+                var targetCollider = _targetBuffer[i];
+
+                if (!targetCollider.CompareTag(_enemyTag))
+                    continue;
+
+                var distance = (targetCollider.transform.position - transform.position).sqrMagnitude;
+
+                if (distance < minRangeSqr)
+                    continue;
+
+                if (distance >= closestDistance)
+                    continue;
+
+                closestDistance = distance;
+                closestTarget = targetCollider.transform;
+            }
+
+            return closestTarget;
         }
 
         protected virtual void SetBuildState(TowerBuildState buildState)
@@ -81,6 +138,8 @@ namespace UltimateTowerDefense
 
             _volleyDelay = weaponData.volleyDelay;
             _projectileCount = weaponData.projectileCount;
+            _weaponSpawnYOffset = weaponData.WeaponSpawnYOffset;
+
             _weaponPrefab = weaponData.weaponPrefab;
 
             if (_spawnedPrefab is { })

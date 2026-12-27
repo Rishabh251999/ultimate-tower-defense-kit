@@ -667,7 +667,7 @@ Transform:
   m_GameObject: {fileID: 2007436397}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -682,18 +682,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2007436397}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 052e27e0dd1054a4c9adc852b6c9d918, type: 3}
+  m_Script: {fileID: 11500000, guid: e2b0c39974f339a428b3484f5b00eb27, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UltimateTowerDefense.CannonballTower
-  _towerData: {fileID: 11400000, guid: 8b343974eb691c1468040af0d8958648, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::UltimateTowerDefense.MageTower
+  _towerData: {fileID: 11400000, guid: e1ba1abd6e2af7c4086387fdced2f172, type: 2}
   _towerLevel: 0
   _towerVariant: 0
-  _muzzle: {fileID: 0}
-  _spawnPoints: []
-  _recoilDuration: 0.01
-  _recoilDistance: 1.8
-  _weaponSpawnYOffset: 1
-  _targetSpreadRadius: 0.3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
