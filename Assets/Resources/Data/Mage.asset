@@ -15,7 +15,17 @@ MonoBehaviour:
   towerType: 2
   levels:
   - level: 0
-    weapons: []
+    damage: 3
+    minRange: 2
+    maxRange: 10
+    fireRate: 1.5
+    weapons:
+    - volleyDelay: 0
+      WeaponSpawnYOffset: 0
+      projectileCount: 1
+      variant: 0
+      weaponType: 2
+      weaponPrefab: {fileID: 2884813741301223946, guid: e258a2753873e514eae4e8c70cf545e1, type: 3}
     prefabs:
     - variant: 0
       state: 0
@@ -24,7 +34,17 @@ MonoBehaviour:
       state: 1
       prefab: {fileID: 830722298238972355, guid: c00081faba48c204ab845a6e462bd23b, type: 3}
   - level: 1
-    weapons: []
+    damage: 3
+    minRange: 2
+    maxRange: 10
+    fireRate: 1.5
+    weapons:
+    - volleyDelay: 0
+      WeaponSpawnYOffset: 0
+      projectileCount: 1
+      variant: 0
+      weaponType: 2
+      weaponPrefab: {fileID: 2884813741301223946, guid: e258a2753873e514eae4e8c70cf545e1, type: 3}
     prefabs:
     - variant: 0
       state: 0
@@ -33,7 +53,17 @@ MonoBehaviour:
       state: 1
       prefab: {fileID: 6914970623221740161, guid: 202d1d66e3b9a874598b86bd951b9f96, type: 3}
   - level: 2
-    weapons: []
+    damage: 3
+    minRange: 2
+    maxRange: 20
+    fireRate: 1.5
+    weapons:
+    - volleyDelay: 0
+      WeaponSpawnYOffset: 0
+      projectileCount: 1
+      variant: 0
+      weaponType: 2
+      weaponPrefab: {fileID: 2884813741301223946, guid: e258a2753873e514eae4e8c70cf545e1, type: 3}
     prefabs:
     - variant: 0
       state: 0
@@ -42,7 +72,23 @@ MonoBehaviour:
       state: 1
       prefab: {fileID: 6088723467824428778, guid: 8047522fb482b044e8378e5ed52cec66, type: 3}
   - level: 3
-    weapons: []
+    damage: 3
+    minRange: 2
+    maxRange: 10
+    fireRate: 1.5
+    weapons:
+    - volleyDelay: 0
+      WeaponSpawnYOffset: 0
+      projectileCount: 1
+      variant: 1
+      weaponType: 2
+      weaponPrefab: {fileID: 2884813741301223946, guid: e258a2753873e514eae4e8c70cf545e1, type: 3}
+    - volleyDelay: 0
+      WeaponSpawnYOffset: 0
+      projectileCount: 1
+      variant: 2
+      weaponType: 2
+      weaponPrefab: {fileID: 2884813741301223946, guid: e258a2753873e514eae4e8c70cf545e1, type: 3}
     prefabs:
     - variant: 1
       state: 0

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace UltimateTowerDefense
 {
-    public class Arrow : MonoBehaviour
+    public class Arrow : MonoBehaviour, IPoolable
     {
         #region Constants/Readonly 
 
@@ -14,6 +14,8 @@ namespace UltimateTowerDefense
         #region Runtime State
 
         private Tween _tween;
+
+        private WeaponPoolManager _weaponPoolManager;
 
         #endregion
 
@@ -29,9 +31,13 @@ namespace UltimateTowerDefense
 
             _tween = transform.DOMove(end, duration).SetEase(Ease.Linear).OnComplete(() =>
                 {
-                    Destroy(gameObject);
+                    _weaponPoolManager.Release(gameObject);
                 });
         }
+
+        public void OnSpawn(WeaponPoolManager pool) => _weaponPoolManager = pool;
+
+        public void OnDespawn() => _tween?.Kill();
 
         private void OnDestroy() => _tween?.Kill();
     }

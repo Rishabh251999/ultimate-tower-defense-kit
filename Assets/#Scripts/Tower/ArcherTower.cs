@@ -47,7 +47,7 @@ namespace UltimateTowerDefense
                 var point = _spawnPoints[i];
                 var spawnPosition = point.position + new Vector3(0f, _weaponSpawnYOffset, 0f);
 
-                var arrow = Instantiate(_weaponPrefab, spawnPosition, Quaternion.identity, parent);
+                var arrow = _weaponPoolManager.Spawn(_weaponPrefab, spawnPosition, Quaternion.identity, parent);
 
                 if (arrow.TryGetComponent<Arrow>(out var arrowComponent))
                 {

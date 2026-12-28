@@ -7,6 +7,8 @@ namespace UltimateTowerDefense
     {
         #region Constants/Readonly
 
+        private const float _size = 0.25f;
+
         protected const string _enemyTag = "Enemy";
 
         protected readonly Collider[] _targetBuffer = new Collider[20];
@@ -17,6 +19,8 @@ namespace UltimateTowerDefense
 
         [Header("Scripts")]
         [SerializeField] protected TowerDataSO _towerData;
+        [Space(2.5f)]
+        [SerializeField] protected WeaponPoolManager _weaponPoolManager;
 
         #endregion
 
@@ -26,6 +30,10 @@ namespace UltimateTowerDefense
         [Space(5f)]
         [SerializeField] protected TowerLevel _towerLevel;
         [SerializeField] protected TowerVariant _towerVariant;
+
+        protected TowerLevelData _levelData;
+
+        protected TowerWeaponData _weaponData;
 
         protected TowerBuildState _currentBuildState;
 
@@ -49,6 +57,11 @@ namespace UltimateTowerDefense
 
         #region Unity Lifecycle
 
+        protected virtual void Awake()
+        {
+            CacheTowerData();
+        }
+
         protected virtual void Start()
         {
             SetBuildState(TowerBuildState.Finished);
@@ -61,7 +74,9 @@ namespace UltimateTowerDefense
             _cooldownTimer -= Time.deltaTime;
             if (_cooldownTimer > 0f) return;
 
-            _target = FindTarget();
+            if (_target is not { } || !IsValidTarget(_target))
+                _target = FindTarget();
+
             if (_target is not { }) return;
 
             Fire();
@@ -70,11 +85,18 @@ namespace UltimateTowerDefense
 
         private void OnDrawGizmos()
         {
-            Gizmos.color = new Color(1f, 0f, 0f, 0.25f);
+            Gizmos.color = new Color(1f, 0f, 0f, _size);
             Gizmos.DrawWireSphere(transform.position, _minRange);
 
-            Gizmos.color = new Color(1f, 1f, 0f, 0.25f);
+            Gizmos.color = new Color(1f, 1f, 0f, _size);
             Gizmos.DrawWireSphere(transform.position, _maxRange);
+        }
+
+        protected bool IsValidTarget(Transform target)
+        {
+            if (!target.gameObject.activeInHierarchy) return false;
+            var sqrDist = (target.position - transform.position).sqrMagnitude;
+            return sqrDist >= _minRange * _minRange && sqrDist <= _maxRange * _maxRange;
         }
 
         protected Transform FindTarget()
@@ -108,6 +130,21 @@ namespace UltimateTowerDefense
             return closestTarget;
         }
 
+        protected virtual void CacheTowerData()
+        {
+            _levelData = Array.Find(_towerData.levels, x => x.level == _towerLevel);
+            _weaponData = Array.Find(_levelData.weapons, x => x.variant == _towerVariant);
+
+            _minRange = _levelData.minRange;
+            _maxRange = _levelData.maxRange;
+            _fireRate = _levelData.fireRate;
+
+            _volleyDelay = _weaponData.volleyDelay;
+            _projectileCount = _weaponData.projectileCount;
+            _weaponSpawnYOffset = _weaponData.WeaponSpawnYOffset;
+            _weaponPrefab = _weaponData.weaponPrefab;
+        }
+
         protected virtual void SetBuildState(TowerBuildState buildState)
         {
             switch (buildState)
@@ -126,27 +163,13 @@ namespace UltimateTowerDefense
 
         protected virtual void SpawnTower(TowerBuildState buildState)
         {
-            var levelData = Array.Find(_towerData.levels, x => x.level == _towerLevel);
-
-            var prefabState = Array.Find(levelData.prefabs, x => x.variant == _towerVariant && x.state == buildState);
-            
-            var weaponData = Array.Find(levelData.weapons, x => x.variant == _towerVariant);
-
-            _minRange = levelData.minRange;
-            _maxRange = levelData.maxRange;
-            _fireRate = levelData.fireRate;
-
-            _volleyDelay = weaponData.volleyDelay;
-            _projectileCount = weaponData.projectileCount;
-            _weaponSpawnYOffset = weaponData.WeaponSpawnYOffset;
-
-            _weaponPrefab = weaponData.weaponPrefab;
+            var prefabState = Array.Find(_levelData.prefabs, x => x.variant == _towerVariant && x.state == buildState);
 
             if (_spawnedPrefab is { })
                 Destroy(_spawnedPrefab);
 
             _spawnedPrefab = Instantiate(prefabState.prefab, transform);
-            _spawnedPrefab.transform.localScale = new(0.25f, 0.25f, 0.25f);
+            _spawnedPrefab.transform.localScale = new(_size, _size, _size);
         }
 
         protected virtual void Fire()

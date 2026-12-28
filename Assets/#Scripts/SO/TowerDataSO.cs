@@ -9,14 +9,15 @@ namespace UltimateTowerDefense
     {
         Arrow,
         Rocket,
+        MageBolt,
         Cannonball,
     }
 
     public enum TowerType
     {
+        Mage,
         Archer,
         Cannonball,
-        Mage
     }
 
     public enum TowerLevel

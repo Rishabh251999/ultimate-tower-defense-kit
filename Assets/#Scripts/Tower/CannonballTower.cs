@@ -27,8 +27,6 @@ namespace UltimateTowerDefense
 
         #region Unity Lifecycle
 
-
-
         protected override void SpawnTower(TowerBuildState buildState)
         {
             base.SpawnTower(buildState);
@@ -57,26 +55,34 @@ namespace UltimateTowerDefense
 
         private void SpawnWeaponAndFire()
         {
-            var target = _target;
-
-            PlayRecoil(() =>
+            if (_towerLevel is TowerLevel.L1 or TowerLevel.L2)
             {
-                for (var i = 0; i < _spawnPoints.Length; i++)
+                PlayRecoil(() => FireProjectiles(_target));
+            }
+
+            else
+            {
+                FireProjectiles(_target);
+            }
+        }
+
+        private void FireProjectiles(Transform target)
+        {
+            for (var i = 0; i < _spawnPoints.Length; i++)
+            {
+                var point = _spawnPoints[i];
+                var spawnPosition = point.position + new Vector3(0f, _weaponSpawnYOffset, 0f);
+
+                var weapon = _weaponPoolManager.Spawn(_weaponPrefab, spawnPosition,
+                    Quaternion.identity, _muzzle.parent);
+
+                if (weapon is { } w && w.TryGetComponent<IProjectile>(out var projectile))
                 {
-                    var point = _spawnPoints[i];
-                    var spawnPosition = point.position + new Vector3(0f, _weaponSpawnYOffset, 0f);
-
-                    var weapon = Instantiate(_weaponPrefab, spawnPosition,
-                        Quaternion.identity, _muzzle.parent);
-
-                    if (weapon is { } w && w.TryGetComponent<IProjectile>(out var projectile))
-                    {
-                        var angle = (360f / _spawnPoints.Length) * i;
-                        var offset = Quaternion.Euler(0f, angle, 0f) * Vector3.forward * _targetSpreadRadius;
-                        projectile.Launch(target, offset);
-                    }
+                    var angle = (360f / _spawnPoints.Length) * i;
+                    var offset = Quaternion.Euler(0f, angle, 0f) * Vector3.forward * _targetSpreadRadius;
+                    projectile.Launch(target, offset);
                 }
-            });
+            }
         }
 
         private void PlayRecoil(TweenCallback onDown)

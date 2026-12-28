@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace UltimateTowerDefense
 {
-    public class Rocket : MonoBehaviour, IProjectile
+    public class Rocket : MonoBehaviour, IProjectile, IPoolable
     {
         #region Constants/Readonly 
 
@@ -29,6 +29,8 @@ namespace UltimateTowerDefense
 
         private Tween _tween;
 
+        private WeaponPoolManager _weaponPoolManager;
+
         #endregion
 
         #region Unity Lifecycle
@@ -46,13 +48,11 @@ namespace UltimateTowerDefense
 
             _scaledArcHeight = _arcHeight * (distance / _referenceDistance);
 
-            _tween = DOTween.To(() => _t, x => _t = x, 1f, _flightTime)
-                .SetEase(Ease.Linear)
-                .OnUpdate(UpdatePosition)
-                .OnComplete(() =>
+            _tween = DOTween.To(() => _t, x => _t = x, 1f, _flightTime).SetEase(Ease.Linear).
+                OnUpdate(UpdatePosition).OnComplete(() =>
                 {
                     // damage here
-                    Destroy(gameObject);
+                    _weaponPoolManager.Release(gameObject);
                 });
         }
 
@@ -81,6 +81,10 @@ namespace UltimateTowerDefense
                 Destroy(gameObject);
             }
         }
+
+        public void OnSpawn(WeaponPoolManager pool) => _weaponPoolManager = pool;
+
+        public void OnDespawn() => _tween?.Kill();
 
         private void OnDestroy() => _tween?.Kill();
 
