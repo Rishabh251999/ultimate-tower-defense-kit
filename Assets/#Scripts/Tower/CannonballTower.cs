@@ -71,9 +71,8 @@ namespace UltimateTowerDefense
             for (var i = 0; i < _spawnPoints.Length; i++)
             {
                 var point = _spawnPoints[i];
-                var spawnPosition = point.position + new Vector3(0f, _weaponSpawnYOffset, 0f);
 
-                var weapon = _weaponPoolManager.Spawn(_weaponPrefab, spawnPosition,
+                var weapon = _weaponPoolManager.Spawn(_weaponPrefab, point.position,
                     Quaternion.identity, _muzzle.parent);
 
                 if (weapon is { } w && w.TryGetComponent<IProjectile>(out var projectile))

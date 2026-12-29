@@ -38,14 +38,10 @@ namespace UltimateTowerDefense
         private void SpawnWeaponAndFire()
         {
             var target = _target;
-            var spawnPosition = _spawnPoint.position + new Vector3(0f, _weaponSpawnYOffset, 0f);
             var color = GetBoltColor();
 
             for (var i = 0; i < _projectileCount; i++)
-            {
-                var delay = i * _volleyDelay;
-                DOVirtual.DelayedCall(delay, () => SpawnBolt(spawnPosition, color, target));
-            }
+                SpawnBolt(_spawnPoint.position, color, target);
         }
 
         private void SpawnBolt(Vector3 spawnPosition, Color color, Transform target)

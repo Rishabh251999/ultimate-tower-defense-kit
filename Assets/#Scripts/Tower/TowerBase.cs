@@ -44,10 +44,8 @@ namespace UltimateTowerDefense
 
         protected float _minRange;
         protected float _maxRange;
-        protected float _fireRate;
-        protected float _volleyDelay;   
+        protected float _fireRate; 
         protected float _cooldownTimer;
-        protected float _weaponSpawnYOffset;
 
         protected int _projectileCount;
 
@@ -67,17 +65,17 @@ namespace UltimateTowerDefense
             SetBuildState(TowerBuildState.Finished);
         }
 
-        private void Update()
+        protected virtual void Update()
         {
             if (!IsOperational) return;
 
             _cooldownTimer -= Time.deltaTime;
             if (_cooldownTimer > 0f) return;
 
-            if (_target is not { } || !IsValidTarget(_target))
+            if (_target == null || !IsValidTarget(_target))
                 _target = FindTarget();
 
-            if (_target is not { }) return;
+            if (_target == null) return;
 
             Fire();
             _cooldownTimer = _fireRate;
@@ -94,7 +92,6 @@ namespace UltimateTowerDefense
 
         protected bool IsValidTarget(Transform target)
         {
-            if (!target.gameObject.activeInHierarchy) return false;
             var sqrDist = (target.position - transform.position).sqrMagnitude;
             return sqrDist >= _minRange * _minRange && sqrDist <= _maxRange * _maxRange;
         }
@@ -139,9 +136,7 @@ namespace UltimateTowerDefense
             _maxRange = _levelData.maxRange;
             _fireRate = _levelData.fireRate;
 
-            _volleyDelay = _weaponData.volleyDelay;
             _projectileCount = _weaponData.projectileCount;
-            _weaponSpawnYOffset = _weaponData.WeaponSpawnYOffset;
             _weaponPrefab = _weaponData.weaponPrefab;
         }
 

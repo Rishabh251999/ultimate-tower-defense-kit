@@ -103,7 +103,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4f3edf249fc60e4b834132b5fca0a7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UltimateTowerDefense.Rocket
-  _flightTime: 1
-  _arcHeight: 4
-  _turnSpeed: 900
-  _hitDistance: 0.3
+  _launchDelay: 1

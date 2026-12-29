@@ -7,29 +7,30 @@ namespace UltimateTowerDefense
     {
         #region Constants/Readonly 
 
-        private const float _arcHeight = 4f;
-        private const float _turnSpeed = 900f;
-        private const float _flightTime = 1f;
+        private const float _speed = 12f;
+        private const float _turnSpeed = 720f;
         private const float _hitDistance = 0.3f;
-        private const float ParabolaPeakFactor = 4f;
-        private const float _referenceDistance = 10f;
+        private const float _maxLifetime = 5f;
+        private const float _launchHeight = 2.5f;
+        private const float _launchDuration = 0.35f;
 
         #endregion
 
         #region Runtime State
 
-        private float _scaledArcHeight;
+        private WeaponPoolManager _weaponPoolManager;
 
         private Transform _target;
 
         private Vector3 _targetOffset;
-        private Vector3 _start;
+        private Vector3 _lastKnownPosition;
 
-        private float _t;
+        private Quaternion _aimRotation;
 
-        private Tween _tween;
+        private bool _isReturningToPool;
+        private bool _isAscending;
 
-        private WeaponPoolManager _weaponPoolManager;
+        private Tween _lifetimeTween;
 
         #endregion
 
@@ -37,56 +38,96 @@ namespace UltimateTowerDefense
 
         public void Launch(Transform target, Vector3 targetOffset = default)
         {
+            if (target == null)
+            {
+                ReturnToPool();
+                return;
+            }
+
             _target = target;
             _targetOffset = targetOffset;
-            _start = transform.position;
+            _lastKnownPosition = target.position + targetOffset;
+            _aimRotation = transform.rotation;
+            _isReturningToPool = false;
+            _isAscending = true;
 
-            var end = target.position + targetOffset;
-            var distance = Vector3.Distance(
-                new Vector3(_start.x, 0f, _start.z),
-                new Vector3(end.x, 0f, end.z));
+            var climbTarget = transform.position + Vector3.up * _launchHeight;
 
-            _scaledArcHeight = _arcHeight * (distance / _referenceDistance);
-
-            _tween = DOTween.To(() => _t, x => _t = x, 1f, _flightTime).SetEase(Ease.Linear).
-                OnUpdate(UpdatePosition).OnComplete(() =>
+            _lifetimeTween = DOTween.Sequence().Append(transform.DOMove(climbTarget, _launchDuration).SetEase(Ease.OutQuad))
+                .AppendCallback(() => _isAscending = false).AppendInterval(_maxLifetime).AppendCallback(() =>
                 {
-                    // damage here
-                    _weaponPoolManager.Release(gameObject);
+                    // missed / target gone too long, self-destruct
+                    ReturnToPool();
                 });
+        }
+
+        private void Update()
+        {
+            if (_isReturningToPool || _isAscending) return;
+
+            UpdatePosition();
         }
 
         private void UpdatePosition()
         {
-            if (_target is not { }) { _tween?.Kill(); Destroy(gameObject); return; }
+            // keep homing on last known point if target is destroyed mid-flight
+            if (_target is { })
+                _lastKnownPosition = _target.position + _targetOffset;
 
-            var end = _target.position + _targetOffset;
-            var position = Vector3.Lerp(_start, end, _t);
-            position.y += ParabolaPeakFactor * _scaledArcHeight * _t * (1f - _t);
-            transform.position = position;
+            var toTarget = _lastKnownPosition - transform.position;
 
-            var direction = (end - _start) + Vector3.up * (ParabolaPeakFactor * _scaledArcHeight * (1f - 2f * _t));
-
-            if (direction.sqrMagnitude > 0.0001f)
+            if (toTarget.sqrMagnitude > 0.0001f)
             {
-                var desiredRotation = Quaternion.LookRotation(direction) * Quaternion.Euler(90f, 0f, 0f);
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, desiredRotation, _turnSpeed * Time.deltaTime);
+                var desiredRotation = Quaternion.LookRotation(toTarget) * Quaternion.Euler(90f, 0f, 0f);
+                _aimRotation = Quaternion.RotateTowards(_aimRotation, desiredRotation, _turnSpeed * Time.deltaTime);
+                transform.rotation = _aimRotation;
             }
 
-            var hit = (end - transform.position).sqrMagnitude <= _hitDistance * _hitDistance;
-            if (hit)
+            var forward = _aimRotation * Vector3.up;
+            transform.position += forward * (_speed * Time.deltaTime);
+
+            if (toTarget.sqrMagnitude <= _hitDistance * _hitDistance)
             {
-                _tween?.Kill();
-                // damage here
-                Destroy(gameObject);
+                OnImpact();
             }
         }
 
-        public void OnSpawn(WeaponPoolManager pool) => _weaponPoolManager = pool;
+        private void OnImpact()
+        {
+            if (_isReturningToPool) return;
 
-        public void OnDespawn() => _tween?.Kill();
+            // damage here
+            ReturnToPool();
+        }
 
-        private void OnDestroy() => _tween?.Kill();
+        private void ReturnToPool()
+        {
+            if (_isReturningToPool) return;
+
+            _isReturningToPool = true;
+
+            _lifetimeTween?.Kill();
+            _lifetimeTween = null;
+
+            _weaponPoolManager.Release(gameObject);
+        }
+
+        public void OnSpawn(WeaponPoolManager pool)
+        {
+            _weaponPoolManager = pool;
+            _isReturningToPool = false;
+        }
+
+        public void OnDespawn()
+        {
+            _lifetimeTween?.Kill();
+            _lifetimeTween = null;
+
+            _target = null;
+            _targetOffset = Vector3.zero;
+        }
+
+        private void OnDestroy() => _lifetimeTween?.Kill();
 
         #endregion
     }

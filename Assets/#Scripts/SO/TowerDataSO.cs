@@ -58,9 +58,6 @@ namespace UltimateTowerDefense
     [Serializable]
     public struct TowerWeaponData
     {
-        public float volleyDelay;
-        public float WeaponSpawnYOffset;
-
         public int projectileCount;
 
         public TowerVariant variant;

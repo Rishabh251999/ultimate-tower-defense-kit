@@ -7,7 +7,7 @@ namespace UltimateTowerDefense
     {
         #region Constants/Readonly 
 
-        private readonly float _speed = 20f;
+        private readonly float _speed = 30f;
 
         #endregion
 
@@ -21,18 +21,12 @@ namespace UltimateTowerDefense
 
         public void Launch(Transform target)
         {
-            var end = target.position;
-            var direction = end - transform.position;
+            var duration = Vector3.Distance(transform.position, target.position) / Mathf.Max(0.01f, _speed);
 
-            transform.rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(-90f, 0f, 0f);
-
-            var distance = direction.magnitude;
-            var duration = distance / Mathf.Max(0.01f, _speed);
-
-            _tween = transform.DOMove(end, duration).SetEase(Ease.Linear).OnComplete(() =>
-                {
-                    _weaponPoolManager.Release(gameObject);
-                });
+            _tween = transform.DOMove(target.position, duration).SetEase(Ease.Linear).OnComplete(() =>
+            {
+                _weaponPoolManager.Release(gameObject);
+            });
         }
 
         public void OnSpawn(WeaponPoolManager pool) => _weaponPoolManager = pool;
